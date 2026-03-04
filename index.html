@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миний AI Портфолио | Гялалзсан Ирээдүй</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #f43f5e;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+
+        .animated-gradient-text {
+            background: linear-gradient(to right, #818cf8, #c084fc, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+        }
+
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигаци -->
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center glass rounded-2xl px-6 py-3">
+            <div class="text-xl font-extrabold tracking-tight">
+                <span class="text-indigo-400">STUDENT</span>.AI
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-indigo-400 transition">Нүүр</a>
+                <a href="#ai-lab" class="hover:text-indigo-400 transition">AI Лаб</a>
+                <a href="#about" class="hover:text-indigo-400 transition">Миний тухай</a>
+                <a href="#contact" class="hover:text-indigo-400 transition">Холбоо барих</a>
+            </div>
+            <button class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-full transition">
+                CV Татах
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-glow top-20 left-10"></div>
+    <div class="hero-glow bottom-20 right-10"></div>
+
+    <header id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+        <div class="relative mb-8">
+            <div class="absolute inset-0 bg-indigo-500 blur-2xl opacity-20 rounded-full"></div>
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300&h=300" 
+                 alt="Портрет зураг" 
+                 class="relative w-40 h-40 rounded-3xl object-cover border-2 border-white/10 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-4">
+            Сайн уу, Би <span class="animated-gradient-text">Бадам-Очир</span>
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+            Би технологид хайртай сурагч бөгөөд хиймэл оюун ухаан ашиглан ирээдүйг бүтээхээр суралцаж байна.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4">
+            <a href="#ai-lab" class="btn-gradient px-8 py-4 rounded-2xl font-bold flex items-center justify-center">
+                AI Туршиж үзэх <i class="fas fa-sparkles ml-2"></i>
+            </a>
+            <a href="#about" class="glass px-8 py-4 rounded-2xl font-bold hover:bg-white/5 transition">
+                Дэлгэрэнгүй
+            </a>
+        </div>
+    </header>
+
+    <!-- AI Лаборатори -->
+    <section id="ai-lab" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">AI Лаборатори 🧪</h2>
+            <p class="text-gray-400">Gemini 2.5 Flash загварыг ашиглан портфолиог илүү ухаалаг болгоё</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Feature 1: AI Storytelling -->
+            <div class="glass p-8 rounded-3xl relative overflow-hidden group">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl group-hover:bg-indigo-500/20 transition"></div>
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="p-3 bg-indigo-500/20 rounded-xl mr-4"><i class="fas fa-pen-nib text-indigo-400"></i></span>
+                    AI Намтар Үүсгэгч
+                </h3>
+                <p class="text-sm text-gray-400 mb-6">Өөрийн сонирхлоо бичээд AI-аар сонирхолтой түүх бичүүлээрэй.</p>
+                <textarea id="ai-keywords" class="w-full bg-black/20 border border-white/10 rounded-xl p-4 text-sm mb-4 focus:outline-none focus:border-indigo-500 transition" rows="3" placeholder="Жишээ: Код бичих, Төгөлдөр хуур, Сансар огторгуй..."></textarea>
+                <button onclick="generateBio()" id="bio-btn" class="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-bold transition flex items-center justify-center">
+                    Текст үүсгэх <i class="fas fa-wand-magic-sparkles ml-2"></i>
+                </button>
+                <div id="bio-result" class="mt-6 p-5 bg-white/5 rounded-2xl text-sm leading-relaxed border border-white/5 hidden"></div>
+            </div>
+
+            <!-- Feature 2: Future Career Advisor -->
+            <div class="glass p-8 rounded-3xl relative overflow-hidden group">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition"></div>
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="p-3 bg-purple-500/20 rounded-xl mr-4"><i class="fas fa-brain text-purple-400"></i></span>
+                    AI Мэргэжил Зөвлөх
+                </h3>
+                <p class="text-sm text-gray-400 mb-6">Хүсэж буй мэргэжлээ оруулаад суралцах замын зураглалаа аваарай.</p>
+                <input type="text" id="target-job" class="w-full bg-black/20 border border-white/10 rounded-xl p-4 text-sm mb-4 focus:outline-none focus:border-purple-500 transition" placeholder="Жишээ: AI Инженер, Биотехнологич...">
+                <button onclick="getSkillAdvice()" id="skill-btn" class="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-bold transition flex items-center justify-center">
+                    Зөвлөгөө авах <i class="fas fa-rocket ml-2"></i>
+                </button>
+                <div id="skill-result" class="mt-6 p-5 bg-white/5 rounded-2xl text-sm leading-relaxed border border-white/5 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Миний тухай -->
+    <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="glass p-10 md:p-16 rounded-[3rem] flex flex-col md:flex-row gap-12 items-center">
+            <div class="flex-1">
+                <h2 class="text-3xl font-extrabold mb-6">Миний тухай товчоор</h2>
+                <div id="main-bio" class="space-y-4 text-gray-400 leading-relaxed">
+                    <p>Би өдөр бүр шинийг эрэлхийлэгч, технологийн салбарт өөрийн гэсэн мөрийг үлдээх хүсэлтэй сурагч юм.</p>
+                    <p>Миний гол зорилго бол хиймэл оюун ухааныг ашиглан нийгэмд тулгамдаж буй асуудлуудыг шийдвэрлэхэд хувь нэмэр оруулах явдал билээ.</p>
+                </div>
+                <div class="flex flex-wrap gap-3 mt-8">
+                    <span class="skill-tag text-indigo-400">#Python</span>
+                    <span class="skill-tag text-purple-400">#Mathematics</span>
+                    <span class="skill-tag text-rose-400">#WebDesign</span>
+                    <span class="skill-tag text-emerald-400">#AI</span>
+                </div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-4">
+                <div class="p-6 rounded-3xl bg-white/5 text-center border border-white/5">
+                    <div class="text-3xl font-bold text-indigo-400 mb-1">10+</div>
+                    <div class="text-xs text-gray-500 uppercase">Төсөл</div>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 text-center border border-white/5">
+                    <div class="text-3xl font-bold text-purple-400 mb-1">11-р</div>
+                    <div class="text-xs text-gray-500 uppercase">Анги</div>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 text-center border border-white/5">
+                    <div class="text-3xl font-bold text-rose-400 mb-1">4.0</div>
+                    <div class="text-xs text-gray-500 uppercase">GPA</div>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/5 text-center border border-white/5">
+                    <div class="text-3xl font-bold text-emerald-400 mb-1">200+</div>
+                    <div class="text-xs text-gray-500 uppercase">Цаг Код</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Холбоо барих -->
+    <footer id="contact" class="py-20 px-6 text-center">
+        <h2 class="text-2xl font-bold mb-8">Хамтдаа ирээдүйг бүтээцгээе</h2>
+        <div class="flex justify-center space-x-4 mb-12">
+            <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl glass hover:text-indigo-400 transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl glass hover:text-indigo-400 transition"><i class="fab fa-github"></i></a>
+            <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl glass hover:text-indigo-400 transition"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:contact@student.mn" class="w-12 h-12 flex items-center justify-center rounded-2xl glass hover:text-indigo-400 transition"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p class="text-gray-500 text-sm italic">Бүх эрх хуулиар хамгаалагдаагүй (Сурахад нээлттэй) &copy; 2024</p>
+    </footer>
+
+    <script>
+        const apiKey = ""; // API Key орчноос автоматаар авна
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            let retries = 0;
+            while (retries < 5) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            systemInstruction: { parts: [{ text: "Та бол Монгол хэлээр маш сонирхолтой, бүтээлчээр бичдэг AI туслах. Хариултыг emoji ашиглан найрсаг бичнэ үү." }] }
+                        })
+                    });
+                    if (!response.ok) throw new Error('API');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (e) {
+                    const delay = Math.pow(2, retries) * 1000;
+                    await new Promise(r => setTimeout(r, delay));
+                    retries++;
+                }
+            }
+            return "Сүлжээний алдаа гарлаа. Дахин оролдоно уу 😅";
+        }
+
+        async function generateBio() {
+            const keywords = document.getElementById('ai-keywords').value;
+            const btn = document.getElementById('bio-btn');
+            const resultDiv = document.getElementById('bio-result');
+            if (!keywords) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span> Түр хүлээнэ үү...';
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerText = "Бичиж байна... ✨";
+
+            const res = await callGemini(`Эдгээр түлхүүр үгсийг ашиглан сурагчийн портфолиод зориулж 2-3 өгүүлбэртэй маш сонирхолтой намтар бичиж өг: ${keywords}`);
+            resultDiv.innerText = res;
+            btn.disabled = false;
+            btn.innerText = "Текст үүсгэх ✨";
+            
+            // Намтрыг шууд шинэчлэх
+            document.getElementById('main-bio').innerHTML = `<p class="text-indigo-300 italic">"${res}"</p>`;
+        }
+
+        async function getSkillAdvice() {
+            const job = document.getElementById('target-job').value;
+            const btn = document.getElementById('skill-btn');
+            const resultDiv = document.getElementById('skill-result');
+            if (!job) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span> Түр хүлээнэ үү...';
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerText = "Зөвлөгөөг боловсруулж байна... 🚀";
+
+            const res = await callGemini(`Би ирээдүйд ${job} болохыг хүсэж байна. Одооноос эзэмших ёстой 3 чухал ур чадварыг тайлбартай нь жагсаалтаар өгнө үү.`);
+            resultDiv.innerText = res;
+            btn.disabled = false;
+            btn.innerText = "Зөвлөгөө авах ✨";
+        }
+    </script>
+</body>
+</html>
